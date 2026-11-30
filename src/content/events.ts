@@ -279,7 +279,7 @@ export const eventsSeed: FestEvent[] = [
       "Photos must reflect Echoes of the Wild: The Survival Files, showing wildlife, nature, struggle, adaptation or survival.",
       "A short caption (max 30 words) explaining how the photo fits the theme is required.",
       "# Submission: online",
-      "Upload in JPEG/PNG format, minimum 3000 px on the longer side, under 10 MB.",
+      "Upload in JPEG or PNG format — any size; very large files are reduced automatically to fit 10 MB.",
       "File name format: Name_Title.jpg.",
       "Maximum 3 entries per participant.",
       "# Submission: offline",
@@ -318,13 +318,12 @@ export const eventsSeed: FestEvent[] = [
         "id": "photo",
         "label": "Photo 1",
         "type": "file",
-        "minLongSide": 3000,
         "onlyWhen": {
           "id": "mode",
           "equals": "Online — upload my photos here"
         },
         "required": true,
-        "help": "JPEG or PNG · at least 3000 px on the longer side · under 10 MB. Name the file Name_Title.jpg."
+        "help": "JPEG or PNG · any size (very large files are reduced to fit 10 MB). Name the file Name_Title.jpg."
       },
       {
         "id": "title",
@@ -351,7 +350,6 @@ export const eventsSeed: FestEvent[] = [
         "id": "photo2",
         "label": "Photo 2 (optional)",
         "type": "file",
-        "minLongSide": 3000,
         "onlyWhen": {
           "id": "mode",
           "equals": "Online — upload my photos here"
@@ -382,7 +380,6 @@ export const eventsSeed: FestEvent[] = [
         "id": "photo3",
         "label": "Photo 3 (optional)",
         "type": "file",
-        "minLongSide": 3000,
         "onlyWhen": {
           "id": "mode",
           "equals": "Online — upload my photos here"

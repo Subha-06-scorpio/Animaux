@@ -423,8 +423,11 @@ function PhotoUpload({ id, eventId, value, invalid, onChange, minLongSide }: { i
         if (raw.size > 10 * 1024 * 1024) throw new Error(`This photo is ${(raw.size / 1048576).toFixed(1)} MB — please export it under 10 MB.`);
         const side = await longSide(raw);
         if (side && side < minLongSide) throw new Error(`This photo is ${side} px on its longer side — it needs at least ${minLongSide} px.`);
-      } else {
-        file = await compressImage(raw, 2400, 0.88);
+      } else if (raw.size > 10 * 1024 * 1024) {
+        // Keep the original whenever it fits; only shrink files that are over the 10 MB upload limit.
+        file = await compressImage(raw, 4000, 0.9);
+        if (file.size > 10 * 1024 * 1024) file = await compressImage(raw, 3000, 0.85);
+        if (file.size > 10 * 1024 * 1024) throw new Error("This photo is too large to upload — please export a smaller copy.");
       }
       const ticket = await createSubmissionUploadAction(eventId, file.type, file.size);
       if (!ticket.ok) throw new Error(ticket.error);
@@ -468,7 +471,7 @@ function PhotoUpload({ id, eventId, value, invalid, onChange, minLongSide }: { i
         <label htmlFor={id} className={cn("flex cursor-pointer flex-col items-center gap-2 py-4 text-center text-sm", busy && "pointer-events-none opacity-60")}>
           {busy ? <Loader2 className="animate-spin text-gold" /> : <ImageUp className="text-gold" />}
           <span>{busy ? "Uploading your photo…" : "Tap to choose a photo"}</span>
-          <span className="text-xs text-mist">{minLongSide ? `JPEG or PNG · at least ${minLongSide} px on the longer side · under 10 MB` : "JPG, PNG or WebP · up to 10 MB"}</span>
+          <span className="text-xs text-mist">{minLongSide ? `JPEG or PNG · at least ${minLongSide} px on the longer side · under 10 MB` : "JPG, PNG or WebP · any size"}</span>
           <input id={id} type="file" accept={minLongSide ? "image/jpeg,image/png" : "image/jpeg,image/png,image/webp"} className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
         </label>
       )}
