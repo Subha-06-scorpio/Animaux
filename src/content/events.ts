@@ -63,13 +63,13 @@ export const eventsSeed: FestEvent[] = [
     participation: "team",
     teamMin: 2,
     teamMax: 5,
-    capacity: 8,
+    capacity: 12,
     extraQuestions: [
-      { id: "slot", label: "Choose your slot", type: "select", options: ["Slot 1 — 11:30 AM", "Slot 2 — 2:15 PM"], required: true, limitPerOption: 4 },
+      { id: "slot", label: "Choose your slot", type: "select", options: ["Slot 1 — 11:30 AM", "Slot 2 — 2:15 PM"], required: true, limitPerOption: 6 },
     ],
     rules: [
       "Two slots: Slot 1 at 11:30 AM and Slot 2 at 2:15 PM — pick one when you register.",
-      "4 teams per slot (8 teams in total), up to 5 members each.",
+      "6 teams per slot (12 teams in total), up to 5 members each.",
       "Duration: approximately 45 minutes per session.",
       "One continuous investigation combining clue-hunting, puzzles and case-solving.",
       "Evidence must be collected and labelled correctly — mishandled clues may be declared compromised.",
