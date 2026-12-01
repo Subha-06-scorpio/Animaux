@@ -11,7 +11,7 @@ const BASE = {
   endTime: "",
   venue: "SVKM's Mithibai College",
   fee: 0, // all ANIMAUX'26 events are free
-  deadline: "2026-11-30T23:59:00+05:30",
+  deadline: "2026-12-02T16:00:00+05:30", // registrations stay open until the closing ceremony on the fest day
   coordinatorName: "Niharika Kambli (Head · Events)",
   coordinatorPhone: "+91 99208 24982",
   coordinatorEmail: "animaux.zoology@gmail.com",
