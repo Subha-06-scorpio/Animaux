@@ -11,7 +11,7 @@ const BASE = {
   endTime: "",
   venue: "SVKM's Mithibai College",
   fee: 0, // all ANIMAUX'26 events are free
-  deadline: "2026-12-02T16:00:00+05:30", // registrations stay open until the closing ceremony on the fest day
+  deadline: "2026-12-02T23:59:00+05:30", // registrations never close before the fest day ends
   coordinatorName: "Niharika Kambli (Head · Events)",
   coordinatorPhone: "+91 99208 24982",
   coordinatorEmail: "animaux.zoology@gmail.com",
@@ -63,13 +63,13 @@ export const eventsSeed: FestEvent[] = [
     participation: "team",
     teamMin: 2,
     teamMax: 5,
-    capacity: 12,
+    capacity: null,
     extraQuestions: [
-      { id: "slot", label: "Choose your slot", type: "select", options: ["Slot 1 — 11:30 AM", "Slot 2 — 2:15 PM"], required: true, limitPerOption: 6 },
+      { id: "slot", label: "Choose your slot", type: "select", options: ["Slot 1 — 11:30 AM", "Slot 2 — 2:15 PM"], required: true },
     ],
     rules: [
       "Two slots: Slot 1 at 11:30 AM and Slot 2 at 2:15 PM — pick one when you register.",
-      "6 teams per slot (12 teams in total), up to 5 members each.",
+      "Teams of up to 5 members — pick a slot when you register.",
       "Duration: approximately 45 minutes per session.",
       "One continuous investigation combining clue-hunting, puzzles and case-solving.",
       "Evidence must be collected and labelled correctly — mishandled clues may be declared compromised.",
@@ -83,7 +83,7 @@ export const eventsSeed: FestEvent[] = [
     tagline: "Follow the Clues. Beat the Clock.",
     category: "competition",
     tier: "main",
-    capacity: 4,
+    capacity: null,
     startTime: "13:30",
     shortDescription:
       "A fast-paced race through hands-on forensic checkpoints: soil pH matching, fingerprint lifting, mock fur comparison and chemical colour tests.",
@@ -94,7 +94,7 @@ export const eventsSeed: FestEvent[] = [
     teamMax: 4,
     rules: [
       "Format: team-based forensic station relay.",
-      "Participation: 4 teams, up to 4 members each.",
+      "Participation: teams of up to 4 members.",
       "Station-based progression featuring four task types.",
     ],
   }),
@@ -106,7 +106,7 @@ export const eventsSeed: FestEvent[] = [
     tagline: "Pitch for the Planet. Negotiate for the Wild.",
     category: "competition",
     tier: "main",
-    capacity: 7,
+    capacity: null,
     startTime: "13:00",
     shortDescription:
       "Pitch a business, product or technology that tackles a wildlife or environmental challenge — and survive the Sharks’ questions.",
@@ -118,7 +118,7 @@ export const eventsSeed: FestEvent[] = [
     teamMax: 5,
     rules: [
       "# Format",
-      "Up to 7 teams. Live pitches with Q&A and simulated investment negotiations; the top three teams face a surprise challenge.",
+      "Live pitches with Q&A and simulated investment negotiations; the top three teams face a surprise challenge.",
       "# Eligibility and teams",
       "Teams must have 3 to 5 members, students or teachers from any college. A person can be in only one team.",
       "At least 2 members must speak during the pitch, and all members must be present for Q&A.",
@@ -191,7 +191,7 @@ export const eventsSeed: FestEvent[] = [
     tagline: "Protect the Sanctuary. Suspect Everyone.",
     category: "game",
     tier: "main",
-    capacity: 20,
+    capacity: null,
     teamMax: 1,
     teamMin: 1,
     participation: "individual",
@@ -202,10 +202,10 @@ export const eventsSeed: FestEvent[] = [
       "Welcome to the sanctuary, where everyone claims to be a protector — but not everyone is telling the truth. In The Poacher’s Tale, Rangers work together to complete missions and build a shared Sanctuary Fund while secret Poachers hide among them, waiting for their chance to strike. Every conversation could reveal a clue, conceal a lie, or turn an ally into your prime suspect.\n\nDuring Wild Truth or Tall Tale, teams present true or invented wildlife stories while their opponents cross-examine, debate, and deliver a verdict. Those decisions influence suspicion, clues, and protection before the Campfire Council votes to banish a suspected Poacher. Then night falls, and the hidden threat makes its move. Can the Rangers expose every Poacher before the enemy matches their numbers or the Sanctuary Fund collapses?",
     rules: [
       "Format: social-deduction game with secret Ranger and Poacher roles.",
-      "Participation: individual, 15–20 participants.",
+      "Participation: individual.",
       "Rangers win by banishing every Poacher; Poachers win by matching the Rangers’ numbers or collapsing the Fund.",
     ],
-    eligibility: "Individual entry — not a team event. 15–20 participants.",
+    eligibility: "Individual entry — not a team event.",
   }),
   ev({
     slug: "flood-zone",
@@ -214,7 +214,7 @@ export const eventsSeed: FestEvent[] = [
     tagline: "Limited Ground. Changing Rules. Every Step Counts.",
     category: "game",
     tier: "main",
-    eligibility: "Individual entry — not a team event. 15–20 participants.",
+    eligibility: "Individual entry — not a team event.",
     startTime: "11:00",
     shortDescription:
       "The water is rising and safe ground is running out. Cross the danger zone on limited platforms, read the animal calls and outlast the flood.",
@@ -223,10 +223,10 @@ export const eventsSeed: FestEvent[] = [
     participation: "individual",
     teamMin: 1,
     teamMax: 1,
-    capacity: 20,
+    capacity: null,
     rules: [
       "Format: migration and survival challenge.",
-      "Participation: individual, 15–20 participants.",
+      "Participation: individual.",
       "Animal-call signals change the rules mid-round; finalists carry a toy baby animal to safety.",
     ],
   }),
@@ -237,8 +237,8 @@ export const eventsSeed: FestEvent[] = [
     tagline: "Trust Your Knowledge. Earn Your Next Move.",
     category: "quiz",
     tier: "main",
-    eligibility: "Individual entry — not a team event. 15–20 participants.",
-    capacity: 20,
+    eligibility: "Individual entry — not a team event.",
+    capacity: null,
     teamMax: 1,
     teamMin: 1,
     participation: "individual",
@@ -249,7 +249,7 @@ export const eventsSeed: FestEvent[] = [
       "The counter has turned away, the countdown has begun, and every answer could change your position. In 7 Steps, participants line up behind a volunteer facing backwards while other volunteers put their knowledge to the test. A correct answer earns you one step forward; a wrong answer sends you one step back. There’s no team to carry you through this one — your progress rests on your own answers.\n\nAs the counting continues, every question becomes a chance to gain ground or lose it. Keep your thoughts clear, resist the pressure, and make each response count. How far can you advance before the counter finishes and turns around?",
     rules: [
       "Format: individual question-and-step game.",
-      "Participation: 15–20 participants.",
+      "Participation: individual.",
       "Countdown-based gameplay.",
     ],
   }),
@@ -268,11 +268,11 @@ export const eventsSeed: FestEvent[] = [
     eventDate: "2026-12-02",
     startTime: "",
     endTime: "15:00",
-    deadline: "2026-12-02T15:00:00+05:30",
+    deadline: "2026-12-02T23:59:00+05:30",
     rules: [
       "# Registration",
-      "Registration is open until the fest day — it closes at 3:00 PM on 2 December 2026. Late entries won’t be accepted.",
-      "Offline participants (printed photos) must also register online by this deadline.",
+      "Registration stays open through the fest day (2 December). Photos must still be handed in by 3:00 PM.",
+      "Offline participants (printed photos) must also register online.",
       "One registration per participant. Show your registration confirmation (ID) when you submit.",
       "No limit on the number of participants.",
       "# Theme",
