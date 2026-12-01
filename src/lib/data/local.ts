@@ -1,4 +1,5 @@
 import "server-only";
+import { sponsorsSeed } from "@/content/sponsors";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { eventsSeed } from "@/content/events";
@@ -27,7 +28,7 @@ const seed = (): Db => ({
   announcements: announcementsSeed,
   schedule: scheduleSeed,
   faqs: faqsSeed,
-  sponsors: [],
+  sponsors: sponsorsSeed,
   settings: festivalSeed,
   registrations: [],
   enquiries: [],

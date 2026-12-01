@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { eventsSeed } from "../src/content/events";
 import { announcementsSeed, faqsSeed, festivalSeed, scheduleSeed } from "../src/content/festival";
 import { gallerySeed } from "../src/content/gallery";
+import { sponsorsSeed } from "../src/content/sponsors";
 import { teamSeed } from "../src/content/team";
 
 const snake = (k: string) => k.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
@@ -52,6 +53,8 @@ const sql = [
   upsert("schedule_items", scheduleSeed),
   prune("faqs", "fa000000-", faqsSeed),
   upsert("faqs", faqsSeed),
+  prune("sponsors", "5b000000-", sponsorsSeed),
+  upsert("sponsors", sponsorsSeed),
   `insert into public.festival_settings (id, data) values (1, ${lit(festivalSeed)}) on conflict (id) do update set data = excluded.data;`,
   "commit;",
   "",
