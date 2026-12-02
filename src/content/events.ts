@@ -60,6 +60,7 @@ export const eventsSeed: FestEvent[] = [
       "An endangered animal found dead under suspicious circumstances. 45 minutes to hunt clues, decode forensic reports and crack the case.",
     description:
       "The forest holds a secret — and your team has just 45 minutes to uncover it. An endangered animal has been found dead under suspicious circumstances, leaving behind scattered clues, conflicting accounts, and a trail that demands a closer look. Enter The Last Trace, the flagship event of Animaux 2026, where the chase of a treasure hunt meets the suspense of an escape room in a wildlife-forensics investigation.\n\nFollow the trail, hunt for hidden evidence, and solve interconnected puzzles to piece together what happened. Examine mock forensic reports, reconstruct the timeline, question the suspects’ stories, and establish the motive. But finding a clue is only half the challenge: collect and label it correctly, or risk having crucial evidence declared compromised. Can your team connect the final dots and escape with the truth — or will the wild keep its secret?",
+    registrationOpen: false, // closed by the organisers on fest day
     participation: "team",
     teamMin: 2,
     teamMax: 5,
