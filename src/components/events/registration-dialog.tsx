@@ -423,11 +423,20 @@ function PhotoUpload({ id, eventId, value, invalid, onChange, minLongSide }: { i
         if (raw.size > 10 * 1024 * 1024) throw new Error(`This photo is ${(raw.size / 1048576).toFixed(1)} MB — please export it under 10 MB.`);
         const side = await longSide(raw);
         if (side && side < minLongSide) throw new Error(`This photo is ${side} px on its longer side — it needs at least ${minLongSide} px.`);
-      } else if (raw.size > 10 * 1024 * 1024) {
-        // Keep the original whenever it fits; only shrink files that are over the 10 MB upload limit.
-        file = await compressImage(raw, 4000, 0.9);
-        if (file.size > 10 * 1024 * 1024) file = await compressImage(raw, 3000, 0.85);
-        if (file.size > 10 * 1024 * 1024) throw new Error("This photo is too large to upload — please export a smaller copy.");
+      } else {
+        // Some phones give no file type (or HEIC): work it out from the file name.
+        if (!file.type.startsWith("image/")) {
+          const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+          const t = ({ jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif", avif: "image/avif", gif: "image/gif" } as Record<string, string>)[ext] ?? "image/jpeg";
+          file = new File([file], file.name || `photo.${ext || "jpg"}`, { type: t });
+        }
+        // Keep the original whenever it fits; only shrink files over the 25 MB upload limit.
+        const MAX = 25 * 1024 * 1024;
+        if (file.size > MAX) {
+          file = await compressImage(file, 4000, 0.9);
+          if (file.size > MAX) file = await compressImage(raw, 3000, 0.85);
+          if (file.size > MAX) throw new Error("This photo is too large to upload — please send a smaller copy (under 25 MB).");
+        }
       }
       const ticket = await createSubmissionUploadAction(eventId, file.type, file.size);
       if (!ticket.ok) throw new Error(ticket.error);
@@ -443,7 +452,10 @@ function PhotoUpload({ id, eventId, value, invalid, onChange, minLongSide }: { i
         const { createClient } = await import("@supabase/supabase-js");
         const sb = createClient(ticket.url, ticket.anonKey, { auth: { persistSession: false } });
         const { error } = await sb.storage.from(ticket.bucket).uploadToSignedUrl(ticket.path, ticket.token, file, { contentType: file.type });
-        if (error) throw new Error("Upload failed. Please try again.");
+        if (error) {
+          console.error("Photo upload failed", error);
+          throw new Error(`Upload failed (${error.message || "network error"}). Check your internet and try again.`);
+        }
         onChange(ticket.publicUrl);
       }
     } catch (x) {
@@ -463,7 +475,7 @@ function PhotoUpload({ id, eventId, value, invalid, onChange, minLongSide }: { i
             <p className="flex items-center gap-1.5 text-gold"><Check size={14} /> Photo uploaded</p>
             <label className="mt-1 inline-block cursor-pointer text-xs text-mist underline hover:text-gold">
               Replace photo
-              <input type="file" accept={minLongSide ? "image/jpeg,image/png" : "image/jpeg,image/png,image/webp"} className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+              <input type="file" accept={minLongSide ? "image/jpeg,image/png" : "image/*"} className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
             </label>
           </div>
         </div>
@@ -471,8 +483,8 @@ function PhotoUpload({ id, eventId, value, invalid, onChange, minLongSide }: { i
         <label htmlFor={id} className={cn("flex cursor-pointer flex-col items-center gap-2 py-4 text-center text-sm", busy && "pointer-events-none opacity-60")}>
           {busy ? <Loader2 className="animate-spin text-gold" /> : <ImageUp className="text-gold" />}
           <span>{busy ? "Uploading your photo…" : "Tap to choose a photo"}</span>
-          <span className="text-xs text-mist">{minLongSide ? `JPEG or PNG · at least ${minLongSide} px on the longer side · under 10 MB` : "JPG, PNG or WebP · any size"}</span>
-          <input id={id} type="file" accept={minLongSide ? "image/jpeg,image/png" : "image/jpeg,image/png,image/webp"} className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+          <span className="text-xs text-mist">{minLongSide ? `JPEG or PNG · at least ${minLongSide} px on the longer side · under 10 MB` : "JPG, PNG or HEIC · any size"}</span>
+          <input id={id} type="file" accept={minLongSide ? "image/jpeg,image/png" : "image/*"} className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
         </label>
       )}
       {err && <p className="field-error" role="alert">{err}</p>}

@@ -23,7 +23,7 @@ const flatten = (issues: { path: PropertyKey[]; message: string }[]) =>
 export async function registerAction(input: unknown): Promise<RegisterResult> {
   try {
     const ip = await clientIp();
-    const limit = rateLimit(`reg:${ip}`, 15, 10 * 60_000);
+    const limit = rateLimit(`reg:${ip}`, 300, 10 * 60_000);
     if (!limit.ok) return { ok: false, error: `Too many attempts. Please try again in ${Math.ceil(limit.retryAfter / 60)} min.` };
 
     const eventId = (input as { eventId?: unknown })?.eventId;
@@ -147,10 +147,10 @@ export type SubmissionTicket =
 export async function createSubmissionUploadAction(eventId: string, contentType: string, size: number): Promise<SubmissionTicket> {
   try {
     const ip = await clientIp();
-    if (!rateLimit(`upload:${ip}`, 10, 10 * 60_000).ok) return { ok: false, error: "Too many uploads — try again in a few minutes." };
+    if (!rateLimit(`upload:${ip}`, 600, 10 * 60_000).ok) return { ok: false, error: "Too many uploads — try again in a few minutes." };
     const ext = SUBMISSION_TYPES[contentType];
-    if (!ext) return { ok: false, error: "Please upload a JPG, PNG or WebP image." };
-    if (!(size > 0 && size <= SUBMISSION_MAX_BYTES)) return { ok: false, error: "Photo must be smaller than 10 MB." };
+    if (!ext) return { ok: false, error: "Please choose a photo (JPG, PNG or HEIC)." };
+    if (!(size > 0 && size <= SUBMISSION_MAX_BYTES)) return { ok: false, error: "Photo must be smaller than 25 MB." };
     const ev = await repo().get("events", eventId);
     if (!ev?.visible || !ev.extraQuestions.some((q) => q.type === "file")) return { ok: false, error: "This event does not accept uploads." };
     if (dataMode === "local") return { ok: true, mode: "local" };
@@ -158,7 +158,10 @@ export async function createSubmissionUploadAction(eventId: string, contentType:
     const path = `submissions/${ev.slug}/${randomUUID()}.${ext}`;
     const storage = serviceClient().storage.from(env.storageBucket);
     const { data, error } = await storage.createSignedUploadUrl(path);
-    if (error || !data) return { ok: false, error: "Upload is unavailable right now. Please try again." };
+    if (error || !data) {
+      console.error("createSignedUploadUrl failed", error);
+      return { ok: false, error: "Upload is unavailable right now. Please try again." };
+    }
     return { ok: true, mode: "supabase", url: env.supabaseUrl, anonKey: env.supabaseAnonKey, bucket: env.storageBucket, path, token: data.token, publicUrl: storage.getPublicUrl(path).data.publicUrl };
   } catch (e) {
     console.error("createSubmissionUploadAction failed", e);
